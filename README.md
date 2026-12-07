@@ -4,13 +4,13 @@ By Mahir Alkan · Project: **SUM**
 
 > **Source and adaptation note:** This English edition reproduces the readable content and section sequence of ten supplied screenshots, with project references replaced by `SUM` and `SUM-1234`. Employer-specific account references and browser/interface details are omitted. Missing or cropped text is explicitly marked **Reconstructed** below; it is not a verbatim transcription. The screenshots themselves are not included.
 >
-> **Implementation scope:** This is a workflow roadmap, not a bundled automation framework. Skills, commands, paths, Jira fields, and integrations described here must be implemented and configured in the SUM automation repo. Their presence or behavior is not established by this README.
+> **Implementation scope:** This is a workflow roadmap, not a bundled automation framework. The eight instruction skills linked below are supplied in this library. Runner scripts, Jira fields, templates, and integrations still require implementation/configuration in the consuming automation repository; they are not bundled here.
 
 ## Overview
 
 This page describes our **new test-first approach** to QA using **AI skills** in Cursor / GitHub Copilot. Instead of waiting for development to finish before writing tests, QA starts during planning: review requirements, define a testing roadmap, write Gherkin scenarios early, sync them to Jira, implement automation as the feature lands, and run tagged tests on demand.
 
-Every step is driven by a **skill**: a version-controlled instruction file in `.github/skills/` that tells the AI exactly what to do, which tools to use, and what output to produce.
+Every step is driven by a **skill**: a version-controlled instruction file (maintained here under root `skills/`; see installation below) that tells the AI exactly what to do, which tools to use, and what output to produce.
 
 ### The core loop
 
@@ -173,21 +173,19 @@ Setup reference from the source, adapted for SUM: `docs/ai-skills.md` in the **S
 
 **When:** As development delivers the feature (or in parallel if APIs/UI are available in test). *(The end of the parenthetical is cropped; its completion is reconstructed.)*
 
-**What QA / AI does (no dedicated skill: use Copilot Chat):**
+**What QA / AI does:** The original roadmap used Copilot Chat without a dedicated skill. The newly proposed [implement-automation](skills/implement-automation/SKILL.md) now provides reusable guidance for this phase.
 
 - Fill in `@suite:wip` step definitions
 - Use Playwright MCP to discover stable selectors (`getByTestId` → `getByRole` → **remaining selector preference cropped and not reconstructed**)
 - Prefer API setup over long UI flows where possible
 - Run locally to validate:
 
-```bash
-npm run bdd:gen && \
-PLAYWRIGHT_BROWSERS_PATH="$HOME/Library/Caches/ms-playwright" \
-ENV=test-us GREP="@story:SUM-1234" PROJECT="chromium api" WORKERS=2 \
-node scripts/run-playwright.mjs
+```text
+npm run bdd:gen
+npx playwright test --grep "@story:SUM-1234(?:[^A-Za-z0-9-]|$)"
 ```
 
-This command is transcribed from the source with the ticket renamed. The browser-cache path is macOS-specific; `test-us` is an example environment label. Confirm the scripts, environment, and project names in SUM before running it. No environment values or credentials are included.
+**Editorial portability update:** These illustrative commands replace the source's machine-specific browser path and private runner configuration. Run them only if the consuming repository already defines `bdd:gen` and exposes tags through its installed Playwright runner. Use configured test environments and default browser discovery; no runner or dependencies are bundled here.
 
 **What QA does:**
 
@@ -294,4 +292,30 @@ Every scenario must include:
 - The source diagram's “All pass?” decision is a simplified workflow. Human QA sign-off should also consider coverage, incomplete or skipped scenarios, unresolved defects, and release requirements. Classify failures before filing product bugs.
 - The source's detailed Phase 1–2 text, planning-note table rows, supporting-skill rows, and possible additional responsibility rows were not captured. Reconstructions are labeled at their locations; unavailable scope and selector rules remain explicitly unspecified.
 - Trigger spelling/capitalization and the four-phase summary versus five-phase detail are preserved rather than silently changed. The Mermaid diagram reproduces the visible branches and feedback loop.
-- This README describes an intended workflow. It does not claim that the referenced skill files, scripts, or integrations have been installed, tested, or published with it.
+- This README describes an intended workflow. The linked instruction files are supplied; this does not establish that consuming-project scripts or integrations are installed or operational.
+
+
+## Reusable skills library
+
+The canonical source is the root `skills/` folder, not `.github/skills/`. These are reusable instructions, not bundled executable integrations. Ticket examples consistently use `SUM-1234`; use your actual authorized ticket when applying them.
+
+- [start-planning](skills/start-planning/SKILL.md) — screenshot-based planning workflow with labeled fallback additions.
+- [create-test-plan](skills/create-test-plan/SKILL.md) — reconstructed from the earlier roadmap.
+- [update-test-plan](skills/update-test-plan/SKILL.md) — reconstructed from the roadmap; cropped scope rules are explicitly identified.
+- [run-tests-for](skills/run-tests-for/SKILL.md) — screenshot-based execution workflow with labeled generic replacements and missing sections.
+- [create-pr](skills/create-pr/SKILL.md) — screenshot-based PR workflow with verified push/PR status handling.
+- [create-bug-from-run](skills/create-bug-from-run/SKILL.md) — visible report-reading workflow plus a clearly reconstructed triage/template continuation.
+- [create-release-notes](skills/create-release-notes/SKILL.md) — named in the screenshots, but no body is visible; proposed generic implementation informed by the roadmap.
+- [implement-automation](skills/implement-automation/SKILL.md) — newly proposed skill filling roadmap Phase 4.
+
+### Source and sharing boundaries
+
+The four detailed skills use the latest ten screenshots as source, rewritten as generic public guidance. Their provenance notes distinguish visible workflows from missing/reconstructed portions and editorial corrections. The original screenshots, private domains, customer references, machine paths, and implementation code are not included. Only publish source material you are authorized to share; these files do not confer rights to any underlying employer material. No ownership or license grant is inferred from an upload.
+
+Visible YAML fields (`name`, `description`, `argument-hint`, `user-invocable`, and the PR skill's `disable-model-invocation`) are retained with sanitized descriptions. Reconstructed skills use the same structure. Agent support for optional fields varies; unsupported fields do not replace the authorization requirements in each body. The historical roadmap spelling `Start Planing` remains in the source reproduction; the skill's current example uses `Start Planning`.
+
+### Installing for GitHub Copilot
+
+Keep this library's canonical files in `skills/`. In the repository where Copilot should use them, copy each desired whole skill folder to `.github/skills/<skill-name>/SKILL.md`. For example, the source `skills/start-planning/SKILL.md` becomes `.github/skills/start-planning/SKILL.md` in the consuming repository. Review and configure the instructions for that project, and keep installed copies synchronized with this library. Merely storing this library under root `skills/` does not guarantee Copilot discovery.
+
+See [GitHub's agent-skills installation documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills). No installed copies are added to this repository by this update.
