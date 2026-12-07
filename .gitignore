@@ -1,6 +1,6 @@
 # Generated QA evidence and credentials stay local unless deliberately reviewed.
-docs/qa/**
-!docs/qa/.gitkeep
+docs/*/
+!docs/templates/
 reports/
 test-results/
 playwright-report/

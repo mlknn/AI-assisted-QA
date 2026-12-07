@@ -16,11 +16,12 @@ alwaysApply: true
 - Tests are independent, order-agnostic, and parallel-safe. Use API setup and owned per-test cleanup, including on failure. Prefer typed builders and fixture teardown; afterEach may use a per-test cleanup registry.
 - Use storageState for normal authenticated UI workflows; dedicated authentication tests may exercise login. Do not commit storageState, credentials, tokens, or private data.
 - No if/else or loops inside test bodies. Reusable branching belongs in helpers/fixtures; declaration-time parameterization is allowed.
-- No hardcoded service roots or secrets: use validated env/config. Relative page/API paths are allowed. Public example addresses use example.com; ticket examples use SUM-1234.
-- Native tags: @SUM-1234 plus @smoke/@regression and @ui/@api as relevant. Preserve manual and pending coverage in the Word plan.
+- No hardcoded service roots or secrets: use validated env/config. Relative page/API paths are allowed. Public example addresses use example.com; ticket examples such as ABC-1234 are illustrative, never defaults.
+- Resolve the canonical ticket from the request or confirmed issue/branch/run; derive team_key from its project prefix. Clarify missing/ambiguous keys; do not guess a project from a team display name. Use the real key in all tags, queries, PR references, and document fields.
+- Native tags: @{ticket_key} (for example @ABC-1234 or @XYZ-5678) plus @smoke/@regression and @ui/@api as relevant. Preserve manual and pending coverage in the Word plan.
 - Diagnose before labeling flaky. Quarantine confirmed flaky tests with test.fixme and an actual ticket/reason; do not delete them or count them as passing coverage.
 - Defaults: trace on-first-retry, screenshot only-on-failure; CI retries 2 and limited workers appropriate to resources. Bounded diagnostic runs may use trace on and retries 0.
 - Run installed `npx tsc --noEmit`, `npm run lint`, and targeted Playwright tests after relevant code changes; report actual results, zero tests, skipped coverage, and unavailable checks honestly.
-- QA outputs are real `.docx` files under `docs/qa/<ticket>/`; release notes use `docs/qa/releases/<version>/`. Use `docs/templates/`, preserve human edits, render/inspect every page. Never rename Markdown to DOCX.
+- QA outputs are real `.docx` files at `docs/{team_key}/{ticket_key}/{ticket_key}-<document-type>.docx`, keeping run IDs when needed; release notes use `docs/{team_key}/releases/{version}/{team_key}-{version}-release-notes.docx`. For example: `docs/ABC/ABC-1234/ABC-1234-planning.docx`. Resolve release team scope explicitly. Validate path components, escape ticket regexes, and keep different teams/tickets separate. Use `docs/templates/`, preserve human edits, render/inspect every page. Never rename Markdown to DOCX.
 - Keep `skills/` canonical and synchronize `.cursor/skills/` with `node scripts/sync-cursor-skills.mjs`. Rules always apply; individual skills guide specific tasks.
 - Use only authorized sources/environments. Keep publication, Jira writes, PR creation, and human QA sign-off distinct; respect the user's existing action scope.
