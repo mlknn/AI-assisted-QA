@@ -1,39 +1,37 @@
 ---
 name: run-tests-for
-description: "Resolve and execute tests for a Jira issue, review fresh reports, and prepare or publish an authorized run summary."
-argument-hint: "Jira key, for example SUM-1234"
-user-invocable: true
+description: "Discover and run native Playwright TypeScript tests for a Jira key, review fresh evidence, and save a Word run summary."
 ---
 
-# Run Tests for Jira Ticket
+# Run Tests For
 
-> **Source:** Adapted from two latest execution screenshots: prebuild, report preparation, tag/path scope, BDD generation, project selection, result review, Jira comment, and attachments. **Reconstructed/missing:** part of the scope fallback and the ending/output are cropped. Generic commands, exact tag boundaries, report preservation, zero-test handling, and publication safeguards below are editorial replacements. Private project names, URL derivation, and machine-specific browser paths are omitted.
+> **Source and adaptation:** Adapted from the detailed execution screenshots. Private runner/environment logic is removed. Native Playwright discovery, result formats, exact tag matching, Word reporting, and zero-test handling are editorial adaptations; cropped original scope/output sections are reconstructed.
 
 ## When to Use
 
-“Run tests for SUM-1234.” Run against the user's authorized test environment, with the repository's installed runner and configuration.
+“Run tests for SUM-1234” in the consuming Playwright TypeScript framework, using an authorized test environment.
 
 ## Procedure
 
-1. Inspect package scripts, runner configuration, branch/revision, environment requirements, and available reports. Run `npm run prebuild` only if defined and relevant. Never print secret environment values or automatically load an environment file over the user's configured environment.
-2. Preserve prior evidence. Use a new run-specific report destination where supported. Only use a repository report-clean script after confirming its deletion scope and preserving needed reports; do not recursively delete an assumed directory.
-3. Search feature/scenario tags for the exact issue key across story, task, epic, bug, and fix-plus. A SUM-1234 match must not include a longer key with an extra trailing digit. Account for inherited feature tags.
-4. If tags yield nothing, inspect issue requirements and feature paths to identify a defensible scope. Explain any fallback and run only that scope; do not silently broaden to the full suite. If no reliable scope exists, report **not run / no matching tests**.
-5. Where this repository generates Playwright specs from Gherkin, run its configured generation script and verify the expected specs exist. Select only configured projects relevant to the matched features; do not assume project names or private runner scripts.
-6. Discover/list the selected tests before execution when supported, then run them. For a repository already configured to expose BDD tags in Playwright titles, these are platform-independent examples (adapt to the verified runner):
+1. Inspect installed dependencies, `playwright.config.ts`, project names, test scripts, required environment configuration, and repository revision. This skills library itself is not a runnable test framework. Never print secret values or load a different environment over existing configuration silently.
+2. Preserve prior reports. Select a fresh run ID and distinct artifact/report paths in the consuming project's configured reporters. Do not blindly clean `reports/`, `test-results/`, or an assumed directory.
+3. List tests matching the exact ticket tag. Use tag boundaries so a longer ticket does not match. Native Playwright examples, with dependencies already installed:
 
 ```text
-npm run bdd:gen
-npx playwright test --grep "@(story|task|epic|bug|fix-plus):SUM-1234(?:[^A-Za-z0-9-]|$)" --list
-npx playwright test --grep "@(story|task|epic|bug|fix-plus):SUM-1234(?:[^A-Za-z0-9-]|$)"
+npx playwright test --grep "(^|\s)@SUM-1234(\s|$)" --list
+npx playwright test --grep "(^|\s)@SUM-1234(\s|$)"
 ```
 
-These commands are illustrative and are not supplied by this documentation repository. Do not install packages implicitly to make an example run. Use the runner's default cross-platform browser discovery; configure an authorized URL such as `https://example.com` in the consuming project, never derive private endpoints.
-
-7. Review only reports attributable to this invocation. Record command, scope (tags or path), environment label, revision/dirty state, timestamps, exit code, discovered/executed counts, passed, failed, skipped, pending/undefined, and retries. Distinguish final outcomes from attempts. Missing/malformed reports, setup errors, zero execution, or entirely skipped scope are not a successful run.
-8. Classify failures provisionally as product, automation, environment, test data, flaky, or unknown. Preserve first-failure evidence across any bounded diagnostic rerun; do not rerun until green and hide the earlier failures.
-9. Prepare a Jira summary with counts, scope, revision, and artifact references. Publish a comment or upload sanitized artifacts only when authorized for this task and tools/configuration exist. Do not assume an upload helper exists. Verify posted content; otherwise return the draft and say it was not posted.
+4. Read listing output and relevant source specs to confirm intended tests/projects. If no tagged tests exist, use a requirement-backed path scope only after explaining it. Never broaden silently to all tests. Zero matches or all-skipped scope means **not validated**, not passed.
+5. Run the selected tests with the configured projects. Keep normal CI retries at the agreed setting; preserve first-attempt failures and retries. Use a JSON reporter or another machine-readable reporter already supported by the project, plus HTML/traces where configured. Do not assume Cucumber report fields.
+6. Read only artifacts from this run. Record command, scope, environment label, start/end time, revision/dirty state, test/project counts, passed/failed/flaky/skipped outcomes, timeout/interrupted outcomes, attempts, exit code, and artifact paths. Separate test outcomes from attempts and expose `test.fixme` coverage gaps. Missing/malformed reports or setup errors cannot establish a pass.
+7. Classify failures as product, automation, environment, data, intermittent, or unknown. A consistently failing test is not automatically flaky. Bound diagnostic reruns; keep all attempt evidence.
+8. Save `docs/qa/SUM-1234/run-<run-id>.docx` from the run-summary template. Prepare a sanitized Jira comment and artifact references. Post/upload only within authorized scope and verify the result; otherwise report not posted.
 
 ## Output
 
-Give the actual run status and counts, coverage exclusions, failure classification, report locations, and separate Jira/comment/attachment status. A passing execution is evidence for human QA review, not automatic release sign-off. Route confirmed product failures to a bug draft; undefined steps are automation gaps.
+Return the Word summary, run status/counts, skipped/quarantined and manual gaps, classifications, artifact locations, and separate Jira status. A passing run does not establish human QA sign-off or release approval.
+
+## Word document output
+
+Use the matching template in `docs/templates/`, when installed, and save a real Office Open XML `.docx` in `docs/qa/SUM-1234/` (replace the example ticket with the actual one). Keep templates unchanged and preserve human edits in existing documents. Use a DOCX-capable library or document tool; never rename Markdown to `.docx`. Render and inspect every page before reporting completion. If generation/rendering is unavailable, state the blocker; do not claim a Word document was created or verified. Credentials, private URLs, personal data, and raw sensitive artifacts must not appear in shared documents.

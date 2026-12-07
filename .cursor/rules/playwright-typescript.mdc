@@ -1,0 +1,26 @@
+---
+description: Always-on Playwright TypeScript framework and QA document standards
+alwaysApply: true
+---
+
+# Playwright TypeScript standards
+
+- Apply these standards to framework work; this repository distributes instructions/templates, not a runnable application test suite.
+- Stack: Playwright Test, strict TypeScript, supported Node LTS, ESLint with eslint-plugin-playwright, and Prettier. Inspect installed versions/configuration before commands; do not implicitly install missing tools.
+- Structure: `tests/ui/`, `tests/api/`, `pages/`, `fixtures/`, `utils/`, `types/`, `test-data/`, `config/`; use `schemas/` for runtime API schemas where needed.
+- Specs: kebab-case `.spec.ts`; Page Objects: PascalCase `LoginPage.ts` / `LoginPage`; action methods: camelCase verbs; test titles describe observable behavior.
+- No `any`; use proper types or `unknown` with narrowing. Types/interfaces live in `types/`. Public methods have explicit return types. Use async/await, no .then chains or floating promises.
+- Locators are readonly Page Object properties defined in constructors. Priority: getByRole, getByLabel, getByText, getByTestId. No XPath or long CSS chains. Specs may assert exposed locators but never define them.
+- Page Object methods express user actions. Assertions belong in specs. Register Page Objects in typed `fixtures/base.ts`; reuse existing objects/fixtures.
+- No fixed sleeps or waitForTimeout. Use awaited web-first assertions; never replace them with `expect(await locator.isVisible()).toBe(true)`. Every executable test has a meaningful assertion.
+- Tests are independent, order-agnostic, and parallel-safe. Use API setup and owned per-test cleanup, including on failure. Prefer typed builders and fixture teardown; afterEach may use a per-test cleanup registry.
+- Use storageState for normal authenticated UI workflows; dedicated authentication tests may exercise login. Do not commit storageState, credentials, tokens, or private data.
+- No if/else or loops inside test bodies. Reusable branching belongs in helpers/fixtures; declaration-time parameterization is allowed.
+- No hardcoded service roots or secrets: use validated env/config. Relative page/API paths are allowed. Public example addresses use example.com; ticket examples use SUM-1234.
+- Native tags: @SUM-1234 plus @smoke/@regression and @ui/@api as relevant. Preserve manual and pending coverage in the Word plan.
+- Diagnose before labeling flaky. Quarantine confirmed flaky tests with test.fixme and an actual ticket/reason; do not delete them or count them as passing coverage.
+- Defaults: trace on-first-retry, screenshot only-on-failure; CI retries 2 and limited workers appropriate to resources. Bounded diagnostic runs may use trace on and retries 0.
+- Run installed `npx tsc --noEmit`, `npm run lint`, and targeted Playwright tests after relevant code changes; report actual results, zero tests, skipped coverage, and unavailable checks honestly.
+- QA outputs are real `.docx` files under `docs/qa/<ticket>/`; release notes use `docs/qa/releases/<version>/`. Use `docs/templates/`, preserve human edits, render/inspect every page. Never rename Markdown to DOCX.
+- Keep `skills/` canonical and synchronize `.cursor/skills/` with `node scripts/sync-cursor-skills.mjs`. Rules always apply; individual skills guide specific tasks.
+- Use only authorized sources/environments. Keep publication, Jira writes, PR creation, and human QA sign-off distinct; respect the user's existing action scope.

@@ -1,27 +1,28 @@
 ---
 name: create-release-notes
-description: "Draft release notes from a verified change range and QA evidence without publishing or implying release approval."
-argument-hint: "Release/version range and optional Jira key, for example SUM-1234"
-user-invocable: true
+description: "Create a Word release-notes draft from a verified change range and Playwright QA evidence."
 ---
 
 # Create Release Notes
 
-> **Reconstructed/proposed implementation:** The latest screenshots show this skill's tab name but no body. The earlier roadmap provides the surrounding QA workflow, not a detailed release-notes procedure. All instructions below are newly authored generic guidance; they are not a recovered original skill.
+> **Source and adaptation:** The original screenshots show only this skill’s name, not its body. This is a proposed generic implementation informed by the earlier roadmap, now adapted to native Playwright and Word deliverables.
 
 ## When to Use
 
-Draft release notes for a specified version or change range. A ticket such as SUM-1234 may narrow the scope but does not by itself establish the full release boundary.
+Prepare release notes for an explicit version/change range. A ticket such as SUM-1234 can narrow scope but does not define the entire release boundary.
 
 ## Procedure
 
-1. Establish the release version, audience, repository, and previous/current refs or explicit issue list. Ask for an unresolved boundary instead of assuming all recent work shipped.
-2. Read the actual commits/merged PRs and linked authorized issue details in scope. Separate merged, deployed, and planned work; cite available evidence for each claim.
-3. Group user-visible additions, fixes, compatibility/breaking changes, migration steps, and known limitations. Describe behavior and impact rather than copying commit messages. Include technical maintenance only where useful to the audience.
-4. Summarize QA evidence for the relevant revision/environment: executed scope, failures, skipped/manual/WIP coverage, and open defects. If reports are absent or stale, mark QA status unverified. Passing tests alone do not establish release approval.
-5. Deduplicate related changes, verify issue references and dates, and remove internal-only details, private links, secrets, and customer identifiers. Use `https://example.com/browse/SUM-1234` for illustrative links only.
-6. Produce a reviewable draft in the user's requested destination. Do not create a release/tag, publish notes, notify others, or claim human sign-off unless those actions are explicitly part of the authorized task.
+1. Establish version, audience, repository, and previous/current refs or confirmed issue list. Resolve unclear release boundaries rather than assuming recent work shipped.
+2. Read actual changes and authorized issues. Distinguish merged, deployed, and planned work. Group user-visible improvements, fixes, compatibility/migration needs, and known limitations; deduplicate related entries.
+3. Review relevant Word test plans/run summaries and native Playwright evidence for the release revision and environment. Include failed, flaky, quarantined, skipped, and manual coverage. Missing/stale reports mean unverified QA status.
+4. Create `docs/qa/releases/<version>/release-notes.docx` from the release-notes template. Include release scope/source refs, changes, evidence-backed ticket links, migration notes, known issues, QA limitations, and pending human decisions. Use a safe filename component for the version.
+5. Remove private information and secrets, render and inspect the document, and label it Draft until actual approval/publication is established. Do not publish a release, create tags, send messages, or imply sign-off without task authorization.
 
 ## Output
 
-Provide release scope and source refs, change summary, fixes, compatibility/migration notes when relevant, known issues, QA evidence/limitations, and unresolved decisions. Label the artifact Draft until actual approval/publication is established; report publication status separately.
+Return the Word path, verified change range, notable changes, QA limitations, outstanding decisions, and separate publication status.
+
+## Word document output
+
+Use the matching template in `docs/templates/`, when installed, and save a real Office Open XML `.docx` in `docs/qa/SUM-1234/` (replace the example ticket with the actual one). Keep templates unchanged and preserve human edits in existing documents. Use a DOCX-capable library or document tool; never rename Markdown to `.docx`. Render and inspect every page before reporting completion. If generation/rendering is unavailable, state the blocker; do not claim a Word document was created or verified. Credentials, private URLs, personal data, and raw sensitive artifacts must not appear in shared documents.

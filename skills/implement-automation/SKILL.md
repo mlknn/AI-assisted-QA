@@ -1,29 +1,27 @@
 ---
 name: implement-automation
-description: "Implement reviewed Gherkin scenarios with reusable automation steps and validate targeted behavior."
-argument-hint: "Jira key or feature scope, for example SUM-1234"
-user-invocable: true
+description: "Implement reviewed Word test-plan cases as native Playwright TypeScript tests with reusable Page Objects and fixtures."
 ---
 
 # Implement Automation
 
-> **Newly proposed skill:** Suggested in the earlier discussion to fill roadmap Phase 4, which previously used general Copilot Chat without a dedicated skill. This file is a new implementation proposal, not a screenshot transcription.
+> **Source and adaptation:** Newly proposed in the earlier discussion to fill the implementation phase. The current user-provided Playwright TypeScript standards now govern this workflow; this is not a screenshot transcription.
 
 ## When to Use
 
-Implement automation for reviewed scenarios such as SUM-1234 when the required UI/API is available in an authorized test environment.
+Implement reviewed cases for SUM-1234 when the application/API is available in an authorized test environment.
 
 ## Procedure
 
-1. Read the agreed requirements, feature files, planning decisions, repository instructions, existing steps/fixtures, and runner configuration. Keep unresolved expectations pending rather than coding assumptions into assertions.
-2. Map missing steps to existing helpers before adding new code. Reuse domain-level steps; do not duplicate scenarios or weaken assertions just to make tests pass.
-3. Inspect the authorized application or API to discover stable contracts. Prefer stable test IDs, accessible role/name locators, or documented APIs. Use runner-managed browser configuration, not machine-specific executable/cache paths.
-4. Implement deterministic setup, actions, meaningful assertions, and cleanup. Prefer API setup when appropriate, isolate test data for parallel runs, and use synthetic data. Avoid fixed sleeps, shared mutable state, and embedded credentials. Example URLs such as `https://example.com` are placeholders, not production targets.
-5. Preserve ticket/suite/severity tags. Keep `@suite:wip` until all relevant steps and assertions are implemented and validated. Do not remove WIP or add ignore tags merely to obtain a green result.
-6. Run the configured generation/type/lint checks and targeted tests as applicable. Use the consuming repository's actual scripts; this library supplies no runner. Record environment, revision/dirty state, scope, counts, and failures. Zero tests or undefined steps cannot validate implementation.
-7. Diagnose failures as product, automation, data, environment, flaky, or unknown. Keep unresolved product behavior visible; do not change expected behavior without requirement evidence. Retain diagnostic evidence and stop when required access or decisions are missing.
-8. Review the final diff for duplication, fragile selectors, data leakage, and unrelated changes. Summarize remaining manual coverage and QA review needs. Use a separate authorized PR workflow for publishing changes.
+1. Read the planning and test-plan DOCX files, repository standards, installed configuration, existing specs, Page Objects, fixtures, and builders. Keep unresolved expectations pending.
+2. Map stable plan case IDs to readable test titles or annotations and tag tests `@SUM-1234` plus the appropriate layer/suite tags. Create UI specs under `tests/ui/` and API specs under `tests/api/`; do not introduce a feature-file compilation pipeline.
+3. Apply write-ui-test, write-api-test, create-page-object, and test-data-setup when relevant and installed. If unavailable, follow equivalent project conventions directly; do not claim those skills executed.
+4. Reuse action-oriented Page Objects and typed fixtures. Locators belong only in Page Objects, with the supplied priority: role, label, text, test ID. Assertions stay in specs and use web-first locator assertions; API tests check status, body, and runtime schema.
+5. Create and clean isolated synthetic data through API fixtures/builders. Use storageState for ordinary authenticated UI tests, while dedicated authentication-flow tests may exercise login. Do not embed URLs/credentials, fixed sleeps, floating promises, or conditional/loop logic inside test bodies.
+6. Run `npx tsc --noEmit`, `npm run lint`, and targeted tests using verified installed tools/configuration. For newly changed UI behavior, use the bounded three-execution check from write-ui-test. Report actual results and blockers; zero tests does not validate implementation.
+7. Diagnose consistent failures separately from intermittent failures. Quarantine confirmed flaky tests with a ticket and `test.fixme` only according to the project policy; expose the resulting coverage gap. Do not weaken assertions, silently skip, or delete failures to make results green.
+8. Refresh the Word test-plan implementation mapping without inventing approval. Review duplication, locators, setup/cleanup, parallel isolation, and sensitive data. Publish changes through a separately authorized PR workflow.
 
 ## Output
 
-List implemented scenarios, changed files, reused/new steps, validation commands/results, WIP status, remaining gaps, and failure classifications. Do not claim release readiness or human approval from automation completion alone.
+Return changed specs/Page Objects/fixtures, implemented plan cases, Word plan updates, validation commands/results, missing/manual coverage, and review needs. Automation completion does not establish release approval.

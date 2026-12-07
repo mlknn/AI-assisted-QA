@@ -1,51 +1,28 @@
 ---
 name: start-planning
-description: "Prepare a Jira-based QA planning note with risks, questions, and related context in Obsidian or Markdown."
-argument-hint: "Jira key, for example SUM-1234"
-user-invocable: true
+description: "Create or update a Word QA planning document from a Jira ticket, requirements, risks, and planning decisions."
 ---
 
-# Start Planning Automation
+# Start Planning
 
-> **Source:** Adapted from the latest three planning screenshots. The five-step workflow and note fields are visible. **Editorial additions:** safe handling of existing notes, unavailable integrations, and a generic template fallback. Vault names and locations are configurable rather than copied from the source.
+> **Source and adaptation:** The five-step planning workflow comes from the supplied detailed screenshots. This edition replaces the original note integration with folder-based Word documents at the user’s request. Missing-source handling and preservation rules are editorial additions.
 
 ## When to Use
 
-“Start Planning SUM-1234” for a new feature, story, or epic. This prepares planning material; it does not approve requirements or create executable tests.
+“Start planning SUM-1234” before or alongside feature development.
 
 ## Procedure
 
-1. Read SUM-1234 and relevant linked epics, tickets, and requirements through authorized Jira/Confluence access. Separate acceptance criteria from assumptions; record inaccessible sources.
-2. Search the configured Obsidian vault for existing notes about the issue and its links. Reuse or update the relevant note without overwriting human answers or creating a duplicate.
-3. Use the user's configured planning template and destination. Name a new note `Planning SUM-1234.md`. If Obsidian or its template is unavailable, produce the Markdown below in the agreed workspace and explicitly report the fallback.
-4. Populate Jira Number, Risks, Questions, and Notes from evidence. Keep unresolved questions open. Add a proposed testing roadmap based on risks, clearly distinguished from approved decisions.
-5. Save the note and return its location and populated fields for QA review before the planning meeting. Saving does not authorize sending messages or changing Jira.
-
-## Generic fallback template — editorial addition
-
-```markdown
-# Planning SUM-1234
-- Jira Number: SUM-1234
-- Source: https://example.com/browse/SUM-1234
-
-## Requirements and acceptance criteria
-Summarize retrieved requirements with source references.
-## Risks
-Record impact, likelihood, and affected areas.
-## Questions
-List unresolved decisions for planning.
-## Answers
-Preserve human decisions and their dates.
-## Testing roadmap
-Propose coverage and implementation order.
-## Notes
-Record dependencies, assumptions, and missing evidence.
-```
+1. Read the authorized ticket, acceptance criteria, linked requirements, epic, and relevant related issues. Record inaccessible sources and distinguish requirements from assumptions.
+2. Search `docs/qa/SUM-1234/` for existing planning and test-plan documents. Read the Word contents with a DOCX tool; do not treat the file as plain text. Preserve human answers, review status, and dated decisions.
+3. Create `planning.docx` from `docs/templates/planning-template.docx`, or update the existing document. Include ticket, source references, scope, acceptance criteria, risks, questions, answers, testing roadmap, dependencies, and notes.
+4. Propose UI/API coverage and priorities for native Playwright TypeScript tests. Link to existing `tests/ui/` and `tests/api/` coverage where relevant; flag unknown expected behavior for human resolution.
+5. Save and verify the document for QA review before planning. Saving a file does not authorize messaging colleagues or updating Jira.
 
 ## Output
 
-Report whether the note was created, updated, or only drafted; include its actual location, key risks/questions, unavailable sources, and outstanding QA decisions. Do not claim it was saved when only text was produced.
+Return the document path, created/updated status, main risks and questions, missing evidence, and outstanding human decisions. Do not mark planning reviewed or approved without evidence.
 
-## Customization
+## Word document output
 
-Configure the vault, template, and destination in the consuming project. Use authorized source material only; redact customer details and secrets before sharing. Example URLs are placeholders, not endpoints to contact.
+Use the matching template in `docs/templates/`, when installed, and save a real Office Open XML `.docx` in `docs/qa/SUM-1234/` (replace the example ticket with the actual one). Keep templates unchanged and preserve human edits in existing documents. Use a DOCX-capable library or document tool; never rename Markdown to `.docx`. Render and inspect every page before reporting completion. If generation/rendering is unavailable, state the blocker; do not claim a Word document was created or verified. Credentials, private URLs, personal data, and raw sensitive artifacts must not appear in shared documents.

@@ -1,0 +1,12 @@
+# Generated QA evidence and credentials stay local unless deliberately reviewed.
+docs/qa/**
+!docs/qa/.gitkeep
+reports/
+test-results/
+playwright-report/
+playwright/.auth/
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
