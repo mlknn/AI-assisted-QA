@@ -86,6 +86,55 @@ This tree illustrates generated outputs; it does not claim a ticket was planned 
 
 The Word test plan defines intended coverage; native repository specs define implemented behavior; run artifacts establish execution evidence. Jira is a synchronized view, not a replacement for those sources.
 
+## Skill usage timeline
+
+Follow this sequence for **SUM-1234**. The stages show order, not fixed dates or durations; planning, implementation, and review can overlap. Use the supporting skills only when the task needs them. Cursor's always-on framework rule applies throughout.
+
+```mermaid
+timeline
+    title SUM-1234 — QA skill usage timeline
+    section Before implementation
+        1. Plan : start-planning
+                : planning.docx
+                : QA resolves risks and questions
+        2. Design : create-test-plan
+                  : test-plan.docx
+                  : QA reviews expected outcomes
+    section Build and validate
+        3. Implement : implement-automation
+                     : create-page-object and test-data-setup as needed
+                     : write-ui-test and write-api-test
+                     : Native TypeScript specs and fixtures
+        4. Reconcile : update-test-plan
+                     : Refresh Word coverage mapping
+                     : Sync Jira only when authorized
+        5. Execute : run-tests-for
+                   : Fresh reports and run summary DOCX
+        6. Triage if needed : create-bug-from-run for supported product defects
+                            : debug-flaky-test for intermittent failures
+                            : Fix the cause and return to execution
+    section Review and release
+        7. Review : create-pr
+                  : Verified changes and validation evidence
+                  : Human code review and QA decision
+        8. Release draft : create-release-notes
+                         : release-notes.docx for a verified change range
+                         : Human release approval remains separate
+```
+
+### Example prompts at each stage
+
+1. **Planning:** “Use start-planning for SUM-1234.” Review `docs/qa/SUM-1234/planning.docx`, answer open questions, and record decisions before finalizing expected behavior.
+2. **Test design:** “Use create-test-plan for SUM-1234.” Review `docs/qa/SUM-1234/test-plan.docx` for acceptance-criterion coverage, expected results, manual checks, and planned UI/API cases.
+3. **Implementation:** “Use implement-automation for the reviewed SUM-1234 cases.” Use **create-page-object** for missing page behavior, **test-data-setup** for owned data and cleanup, and **write-ui-test** / **write-api-test** for the relevant test layer. Reuse existing objects and fixtures first.
+4. **Coverage update:** “Use update-test-plan for SUM-1234.” Reconcile planned and implemented coverage in the Word plan; include Jira synchronization only within the authorized scope. Repeat this step whenever requirements or coverage change.
+5. **Execution:** “Use run-tests-for for SUM-1234.” Verify the exact selected tests and inspect `docs/qa/SUM-1234/run-<run-id>.docx` plus the original run artifacts. Zero execution or all-skipped scope is not a pass.
+6. **Failure handling, when needed:** “Use create-bug-from-run for SUM-1234” produces evidence-backed product-bug drafts. “Use debug-flaky-test for the intermittent SUM-1234 failure” investigates mixed outcomes. For automation, environment, data, or unknown failures, diagnose the cause instead of automatically filing a product bug. After a fix, update the plan if coverage changed and repeat execution; retain earlier evidence.
+7. **PR and QA review:** “Use create-pr for the SUM-1234 changes.” Review the final diff and actual validation results. Human QA considers manual coverage, skipped/quarantined tests, unresolved defects, and acceptance criteria; a green run alone does not establish sign-off. PR preparation can happen earlier when iterative review is useful.
+8. **Release notes:** “Use create-release-notes for the confirmed release range, including SUM-1234.” Save the draft to `docs/qa/releases/<version>/release-notes.docx`. Confirm the actual version and refs; drafting notes does not publish a release or imply approval.
+
+Bug drafts use `docs/qa/SUM-1234/bug-<run-id>-<number>.docx`; intermittent-failure investigations use `docs/qa/SUM-1234/flaky-investigation-<run-id>.docx`. Skip the triage stage when no failures need investigation, but still review coverage gaps. All example prompts refer to the linked skills above; replace the example ticket, paths, and release range with the real authorized scope.
+
 ## Framework conventions
 
 See the concise [always-on Cursor rule](.cursor/rules/playwright-typescript.mdc). Expected consuming-project structure:
